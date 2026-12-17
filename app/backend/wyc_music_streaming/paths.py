@@ -7,17 +7,34 @@ from pathlib import Path
 FORBIDDEN = re.compile(r'[/\\:*?"<>|\x00-\x1f]')
 WHITESPACE = re.compile(r"\s+")
 MAX_NAME = 120
+# Names Windows reserves for devices. Windows (and Samba clients on it) cannot open a
+# file or folder whose name, before the first dot, is one of these, in any case.
+WINDOWS_RESERVED = frozenset(
+    {"CON", "PRN", "AUX", "NUL"}
+    | {f"COM{i}" for i in "123456789¹²³"}
+    | {f"LPT{i}" for i in "123456789¹²³"}
+)
 
 
 class UnsafePath(ValueError):
     """A client-supplied path points outside the user's music_dir."""
 
 
+def _trim(name: str) -> str:
+    # Windows drops trailing dots and spaces, so a name ending in one cannot be opened there.
+    return name.strip(" .\t\r\n\v\f")
+
+
 def sanitize_name(name: str, fallback: str = "Unknown") -> str:
-    """Make one safe path component. Runs of whitespace become a single "_"."""
-    cleaned = FORBIDDEN.sub("", name).strip().strip(".").strip()
-    cleaned = cleaned[:MAX_NAME].strip()
-    return WHITESPACE.sub("_", cleaned) or fallback
+    """Make one safe path component, also safe on NTFS/Windows. Runs of whitespace become "_"."""
+    cleaned = _trim(FORBIDDEN.sub("", name))
+    cleaned = _trim(cleaned[:MAX_NAME])  # truncation can leave a trailing dot or space
+    cleaned = WHITESPACE.sub("_", cleaned)
+    if not cleaned:
+        return fallback
+    if cleaned.split(".", 1)[0].upper() in WINDOWS_RESERVED:
+        cleaned = "_" + _trim(cleaned[: MAX_NAME - 1])
+    return cleaned
 
 
 def safe_resolve(root: Path, rel: str) -> Path:
