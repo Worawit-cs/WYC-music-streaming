@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+	<!-- App icon: a cassette in the Cassette design tokens (spec §7).
+	     Full-bleed ground so it also works as a maskable icon; the cassette
+	     stays inside the central safe circle (radius 40% of the size). -->
+	<rect width="512" height="512" fill="#efe6d2"/>
+	<!-- hard shadow -->
+	<rect x="118" y="163" width="300" height="210" rx="22" fill="#1e1b16"/>
+	<!-- body -->
+	<rect x="106" y="151" width="300" height="210" rx="22" fill="#fbf6ea" stroke="#1e1b16" stroke-width="12"/>
+	<!-- label -->
+	<rect x="134" y="177" width="244" height="60" rx="8" fill="#d9541e" stroke="#1e1b16" stroke-width="8"/>
+	<rect x="154" y="199" width="120" height="16" rx="4" fill="#fbf6ea"/>
+	<!-- tape window -->
+	<rect x="160" y="257" width="192" height="64" rx="32" fill="#1e1b16"/>
+	<!-- reels -->
+	<circle cx="200" cy="289" r="22" fill="#1f6f78"/>
+	<circle cx="312" cy="289" r="22" fill="#1f6f78"/>
+	<circle cx="200" cy="289" r="8" fill="#e8c86a"/>
+	<circle cx="312" cy="289" r="8" fill="#e8c86a"/>
+	<!-- bottom guide -->
+	<path d="M180 361 L196 335 L316 335 L332 361" fill="none" stroke="#1e1b16" stroke-width="10" stroke-linejoin="round"/>
+</svg>
